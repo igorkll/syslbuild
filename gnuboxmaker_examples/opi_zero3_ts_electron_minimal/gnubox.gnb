@@ -23,8 +23,7 @@
   ],
   "temp_packages": [
     "nodejs",
-    "npm",
-    "unzip"
+    "npm"
   ],
   "exclude_packages": [],
   "delete_packages": [],
