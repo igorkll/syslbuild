@@ -30,6 +30,7 @@ session_mode_variants = ["wayland", "x11", "tty", "tty_with_graphic_support", "i
 weston_shell_variants = ["kiosk", "desktop"]
 splash_mode_variants = ["center", "fill", "contain", "cover"]
 boot_sound_variants = ["none", "init", "logo"]
+uboot_presets_variants = ["none", "fastest"]
 
 # надо еще добавить режим как в fedora silverblue
 # чтобы учитывалась и директория от старой версии, новой и текущей
