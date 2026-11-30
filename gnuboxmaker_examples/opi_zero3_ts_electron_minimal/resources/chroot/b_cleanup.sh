@@ -8,7 +8,4 @@ rm -f /usr/local/bin/electron
 rm -rf /root/.cache
 rm -rf /root/.npm
 
-# We don’t need this.
-rm -rf /usr/share/doc/*
-
 touch /.chrootend
