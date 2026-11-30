@@ -129,20 +129,29 @@ def makedirsChangeRights(path, changeRights=None, chainDirsRights=None):
                 changeAccessRights(currentPath, localRights, False)
 
 def isUserItem(itemName):
+    if itemName.startswith("&"):
+        buildLog(f"isUserItem for ({itemName}): True (global path)")
+        return True
+    
     itemName = resolveItemName(itemName)
     path = pathConcat(__main__.path_build, itemName)
     if os.path.exists(path):
+        buildLog(f"isUserItem for ({itemName}): True (build directory)")
         return False
-    else:
-        path = pathConcat(__main__.path_output_target, itemName)
-        if os.path.exists(path):
-            return False
-        else:
-            path = pathConcat(".", itemName)
-            if os.path.exists(path):
-                return True
 
-    return False
+    path = pathConcat(__main__.path_output_target, itemName)
+    if os.path.exists(path):
+        buildLog(f"isUserItem for ({itemName}): True (output directory)")
+        return False
+    
+    """
+    path = pathConcat(".", itemName)
+    if os.path.exists(path):
+        return True
+    """
+
+    buildLog(f"isUserItem for ({itemName}): True (default)")
+    return True
 
 def makeAllFilesExecutable(path):
     for entry in os.scandir(path):
