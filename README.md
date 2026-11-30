@@ -79,9 +79,14 @@ also, assembling a bootable img with an already installed system is also a separ
 ## arguments
 * -h - show help info
 * --arch ARCHITECTURE - set the output architecture of the build
+* --filters - specify build filters to assemble specific project elements. multiple filters can be specified via ","
+* --output - path to output directory
+* --temp - path to .temp directory
+* --lastlog - additional log file
 * -n - does the build anew, does not use the cache (syslbuild caches the kernel source code anyway, even in this mode. use -d if you want to download the kernel again)
 * -d - do not use the download cache of the kernel sources
 * -e - completely clears the entire cache before building
+* -g - deletes the files of the architecture being builded before building. saves downloaded kernel sources
 * --enable-chroot - enable the build inside the chroot container (WORK IN PROCESS)
 
 ## supported export architectures

@@ -76,6 +76,17 @@
         ]
     },
     {
+        "type": "execute-commands",
+        "name": "sunxi_dtbs_filtered",
+
+        "source": "sunxi_dtbs",
+
+        "commands": [
+            "find . -type f ! -name '*.dtb' ! -name '*.dtbo' -delete",
+            "find . -type d -empty -delete"
+        ]
+    },
+    {
         "type": "directory",
         "name": "sunxi",
         "export": true,
@@ -87,7 +98,7 @@
             ["kernel_config_sunxi", "/kernel_config", [[0, 0, "0644"], [0, 0, "0755"]], false, [0, 0, "0755"]],
             ["Module_symvers_sunxi", "/Module.symvers", [[0, 0, "0644"], [0, 0, "0755"]], false, [0, 0, "0755"]],
 
-            ["sunxi_dtbs", "/dtbs", [[0, 0, "0644"], [0, 0, "0755"]], false, [0, 0, "0755"]]
+            ["sunxi_dtbs_filtered", "/dtbs", [[0, 0, "0644"], [0, 0, "0755"]], false, [0, 0, "0755"]]
         ]
     }
 ]
