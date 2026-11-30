@@ -89,3 +89,17 @@ def read_project_file(name):
 
 def get_gnuboxmaker_dirpath(path):
     return "&" + os.path.join(gnuboxmaker_dir, path)
+
+def get_uboot_preset_path(platform_name, preset_name):
+    if preset_name == "none":
+        return None
+
+    platform_path = os.path.join("uboot_presets", platform_name)
+    if not os.path.isdir(platform_path):
+        stop_error(f"uboot presets not available for platform \"{platform_name}\"")
+
+    preset_path = os.path.join(platform_path, preset_name)
+    if not os.path.isfile(preset_path):
+        stop_error(f"uboot preset \"{preset_name}\" not available for platform \"{platform_name}\"")
+
+    return get_gnuboxmaker_dirpath(preset_path)

@@ -63,6 +63,14 @@ def export_opi_zero3(builditems, cmdline, appendPartitions):
 
     setup_export_initramfs(builditems, "opi_zero3")
 
+    boot_part_items = [
+        ["kernel_image/arm64/sunxi/dtbs", "/dtbs"]
+    ]
+
+    uboot_preset = get_uboot_preset_path("opi_zero3", __main__.current_project.uboot_preset)
+    if uboot_preset:
+        boot_part_items.append([uboot_preset, "/uboot.env"])
+
     builditems.append({
         "architectures": ["arm64"],
 
@@ -84,10 +92,7 @@ def export_opi_zero3(builditems, cmdline, appendPartitions):
         "dtboList": devicetree_get_files("opi_zero3", "dtbo"),
         "dtboList_active": dtboList_active,
 
-        "boot_part_items": [
-            ["kernel_image/arm64/sunxi/dtbs", "/dtbs"]
-        ],
-
+        "boot_part_items": boot_part_items,
         "trigger_boot_flag": "opi_zero3",
 
         "kernel": "kernel_image/arm64/sunxi/kernel.img",

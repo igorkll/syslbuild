@@ -126,6 +126,8 @@ class Project:
     plymouth_show_update_status: bool = True
     disable_hardware_vulnerabilities_fixs_boost_old_cpu: bool = False
 
+    uboot_preset: str = "fastest"
+
     export_x86_64: bool = True
     export_x86: bool = False
     export_arm64: bool = False
