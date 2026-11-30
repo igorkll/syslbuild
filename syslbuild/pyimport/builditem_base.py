@@ -306,11 +306,14 @@ def rawItemsProcess(items, itemsDirectory):
         dontChangeRightsOnExistsDirs = False
         if len(itemObj) >= 7:
             dontChangeRightsOnExistsDirs = itemObj[6]
+
+        globalWrite = False
         
         if writeRaw:
             rawItem = itemObj[0]
             buildLog(f"Write item: {rawItem} > {outputPath}")
         elif itemObj[0].startswith("&"):
+            globalWrite = True
             itemObj[0] = itemObj[0][1:]
             itemPath = itemObj[0]
             buildLog(f"Copy global path item: {itemPath} > {outputPath}")
@@ -332,7 +335,7 @@ def rawItemsProcess(items, itemsDirectory):
         # и системы контроля версий
         # права доступа на файлы из проекта должны быть указаны в конфиге проекта
         # а не в самих файлов проекта
-        if not changeRights and (writeRaw or funcs.isUserItem(itemObj[0])):
+        if not changeRights and (writeRaw or globalWrite or funcs.isUserItem(itemObj[0])):
             changeRights = DEFAULT_RIGHTS_0700
         
         if changeRights:
