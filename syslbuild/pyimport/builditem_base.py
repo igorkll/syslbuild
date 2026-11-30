@@ -1652,10 +1652,11 @@ def singleboardBuild(item):
             if item.get("kernel_rootfs_auto", False):
                 if "rootfs" in item:
                     kernel_rootfs_auto = item["kernel_rootfs_auto"]
+                    kernel_root = item.get("kernel_root", "/dev/mmcblk0p2")
                     if kernel_rootfs_auto == "manual":
-                        kernel_args = f"root=/dev/mmcblk0p2 " + kernel_args
+                        kernel_args = f"root={kernel_root} " + kernel_args
                     else:
-                        kernel_args = f"root=/dev/mmcblk0p2 {kernel_rootfs_auto} " + kernel_args
+                        kernel_args = f"root={kernel_root} {kernel_rootfs_auto} " + kernel_args
             
             if item.get("kernel_args_auto", False):
                 if "initramfs" in item:

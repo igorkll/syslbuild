@@ -1120,11 +1120,20 @@ these changes to the kernel config are applied automatically when building the k
                 ["example.img", "c"]
             ],
 
-            "kernel_args_auto": true, //tells syslbuild to specify some kernel arguments itself, such as initrd=XXX
+            "kernel_args_auto": true,
+            //tells syslbuild to specify some kernel arguments itself, such as initrd=XXX
+            
+            "kernel_rootfs_auto": "rw",
             //tells syslbuild to set root=XXX itself. rw/ro/manual
             //in manual mode, your kernel cmdline should already have rw/ro by default
-            "kernel_rootfs_auto": "rw",
+            //it can be false. then the root=XXX argument will not be added automatically.
+
+            "kernel_root": "/dev/mmcblk0p2",
+            // the boot partition. by default "/dev/mmcblk0p2".
+            // if the specific device is not known, you can use the UUID/PART-UUID if it is compatible with your initramfs
+
             "kernel_args": "rootwait console=ttyS0,115200 splash plymouth.ignore-serial-consoles",
+            // Now there are additional kernel arguments
 
             // you can redefine the name under which the kernel and initramfs will be located in the boot partition. by default, they have the same name as the original files.
             "kernel_filename_override": "kernel.img", //optional
