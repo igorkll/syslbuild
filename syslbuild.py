@@ -565,6 +565,9 @@ def get_dir_checksum(dir_path, hash_algo="sha256"):
 def getDependenciesFileOrDirectoryChecksum(pathOrChecksum, hash_algo="sha256"):
     if pathOrChecksum.startswith("@") or pathOrChecksum == "NOT CALCULATED":
         return pathOrChecksum
+
+    if pathOrChecksum.startswith("&"):
+        pathOrChecksum = pathOrChecksum[1:]
     
     if os.path.isfile(pathOrChecksum):
         return get_file_checksum(pathOrChecksum, hash_algo)
