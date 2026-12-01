@@ -44,3 +44,14 @@ added parameter "zram_percent"
 removed parameter "platform_opi_zero3_cma"
 renamed option: platform_opi_zero3_hdmi_audio_high_priority > misc_hdmi_audio_1001_priority
 abandoning the use of systemd-nspawn in chroot scripts in favor of regular chroot.
+
+1.14.0:
+fixed cache for global paths
+added uboot presets
+fixed isUserItem for global paths
+added kernel_root argument to singleboard build
+now the wifi driver download on the orange pi zero 3 does not occur if the armbian firmware integration is turned off so as not to slow down the boot
+update version super-kiosk-browser integration to 1.2
+update kernel for orange pi zero 3
+added adc-battery and gpio-charger drivers
+added python3-pil.imagetk depended
