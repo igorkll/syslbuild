@@ -1,0 +1,3 @@
+setenv bootdelay -2
+setenv preboot
+setenv boot_targets mmc0
