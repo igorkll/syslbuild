@@ -2,12 +2,12 @@
 
 data_merge_add() {
     local dir="$1"
-    /nativechroot /root /usr/bin/rsync -aHAX --copy-dirlinks --ignore-existing "/$dir/" "/data/$dir/"
+    /nativechroot /root /usr/bin/rsync -aHAX --ignore-existing "/$dir/" "/data/$dir/"
 }
 
 data_merge_overwrite() {
     local dir="$1"
-    /nativechroot /root /usr/bin/rsync -aHAX --copy-dirlinks "/$dir/" "/data/$dir/"
+    /nativechroot /root /usr/bin/rsync -aHAX "/$dir/" "/data/$dir/"
 }
 
 data_link() {
@@ -59,7 +59,7 @@ if [ ! -e "/root/data/.private/.post_update_processed.flag" ]; then
         case $x in
             etc_overwrite)
                 if [ -d "/root/gnubox/etc_overwrite" ]; then
-                    /nativechroot /root /usr/bin/rsync -aHAX --copy-dirlinks "/gnubox/etc_overwrite/" "/data/etc/"
+                    /nativechroot /root /usr/bin/rsync -aHAX "/gnubox/etc_overwrite/" "/data/etc/"
                 fi
                 ;;
         esac
