@@ -1308,6 +1308,11 @@ CONFIG_KPROBE_EVENTS=y
 
 CONFIG_RT_GROUP_SCHED=n
 
+CONFIG_INET_DIAG=m
+CONFIG_INET_TCP_DIAG=m
+CONFIG_INET_UDP_DIAG=m
+CONFIG_INET_RAW_DIAG=m
+
 # ------------------------ nf tables & other network functions
 
 CONFIG_NETFILTER=y
