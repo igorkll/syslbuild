@@ -1313,6 +1313,10 @@ CONFIG_INET_TCP_DIAG=m
 CONFIG_INET_UDP_DIAG=m
 CONFIG_INET_RAW_DIAG=m
 
+CONFIG_FTRACE=y
+CONFIG_KPROBES=y
+CONFIG_KPROBE_EVENTS=y
+
 # ------------------------ nf tables & other network functions
 
 CONFIG_NETFILTER=y
