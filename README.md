@@ -1418,6 +1418,10 @@ these changes to the kernel config are applied automatically when building the k
                 "disable_printk.patch"
             ],
 
+            "patches_dirs": [
+
+            ],
+
             // optional
             // execute commands from the directory
             "pre_patches_commands": [
@@ -1443,6 +1447,10 @@ these changes to the kernel config are applied automatically when building the k
             // optional
             // additional arguments for the patch program
             "patches_additional_args": "--fuzz=3",
+
+            // undocumented
+            "read_series_conf": null,
+            "auto_patch_dt_makefile": null
         }
 
         // ---------------- template example
@@ -1540,7 +1548,9 @@ these changes to the kernel config are applied automatically when building the k
 
             "git_url": "https://github.com/armbian/linux",
             "git_branch": "example", //optional
-            "git_checkout": "example" //optional
+            "git_checkout": "example", //optional
+
+            "init_submodules": false
         },
 
         // filter builditem examples

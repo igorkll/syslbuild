@@ -1037,6 +1037,23 @@ def applyPatches(sources, item):
     doCommands(sources, item.get("pre_patches_commands", None))
 
     patches = item.get("patches", [])
+    patches_dirs = item.get("patches_dirs", [])
+
+    if patches_dirs:
+        additional_patches = []
+
+        for patches_dir in patches_dirs:
+            patches_dir_path = Path(findItem(patches_dir))
+            patches_list = sorted(
+                (p for p in patches_dir_path.iterdir()
+                if p.is_file() and p.suffix in (".patch", ".diff")),
+                key=lambda p: p.name
+            )
+            for p in patches_list:
+                additional_patches.append(os.path.join(patches_dir, p.name))
+
+        patches += additional_patches
+
     if "read_series_conf" in item:
         additional_patches = []
 
@@ -1765,6 +1782,9 @@ def gitcloneBuild(item):
         # Если не указано ни commit, ни branch, просто fetch master/main
         buildExecute(["git", "fetch", "--depth=1", "origin", "HEAD"], True, None, output_folder)
         buildExecute(["git", "checkout", "FETCH_HEAD"], True, None, output_folder)
+
+    if readBool(item, "init_submodules"):
+        buildExecute(["git", "submodule", "update", "--init", "--recursive"], True, None, output_folder)
 
 def executeCommands(item):
     commands = item.get("commands", [])
