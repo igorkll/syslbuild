@@ -98,7 +98,7 @@ also, assembling a bootable img with an already installed system is also a separ
 * armel
 
 ## dependencies
-* python3 / python3-tk / python3-pil.imagetk / pip
+* python3 / python3-tk / python3-pil.imagetk / python3-dev / pip
 * mmdebstrap - to build debian based systems
 * pacman/pacstrap - to build arch linux based systems
 * mkfs.* - you need support for the file systems that you intend to use in your projects
@@ -136,6 +136,8 @@ also, assembling a bootable img with an already installed system is also a separ
 * initramfs-tools
 * diffutils
 * binutils-arm-linux-gnueabi / binutils-aarch64-linux-gnu
+* swig
+* libgnutls28-dev
 
 ## python dependencies
 * json5
@@ -176,6 +178,9 @@ sudo apt install -y fdisk
 sudo apt install -y binutils-arm-linux-gnueabi binutils-aarch64-linux-gnu
 sudo apt install -y python3-tk
 sudo apt install -y python3-pil.imagetk
+sudo apt install -y swig
+sudo apt install -y python3-dev
+sudo apt install -y libgnutls28-dev
 
 sudo pip install json5 --break-system-packages
 sudo pip install asteval --break-system-packages
@@ -1319,7 +1324,9 @@ these changes to the kernel config are applied automatically when building the k
                 ["arch/arm64/boot/dts/allwinner/sun50i-h618-orangepi-zero3.dtb", "sun50i-h618-orangepi-zero3.dtb", false]
             ],
 
-            "out_of_tree": false
+            "out_of_tree": false,
+            "no_modules_prepare": false,
+            //"custom_arch_arg": "arm"
         },
         {
             "type": "kernel",

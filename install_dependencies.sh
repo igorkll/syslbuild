@@ -38,6 +38,9 @@ apt install -y fdisk
 apt install -y binutils-arm-linux-gnueabi binutils-aarch64-linux-gnu
 apt install -y python3-tk
 apt install -y python3-pil.imagetk
+apt install -y swig
+apt install -y python3-dev
+apt install -y libgnutls28-dev
 
 echo "INSTALLER: install python packages"
 pip install json5 --break-system-packages

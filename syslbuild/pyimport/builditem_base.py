@@ -1238,7 +1238,7 @@ def buildKernel(item):
     if item.get("only_test_patches", False):
         return
 
-    ARCH = kernelArchitectures[__main__.architecture]
+    ARCH = item.get("custom_arch_arg", kernelArchitectures[__main__.architecture])
     CROSS_COMPILE = gccNames[__main__.architecture]
     ARCH_STR = f"ARCH={ARCH}"
     CROSS_COMPILE_STR = f"CROSS_COMPILE={CROSS_COMPILE}-"
@@ -1267,7 +1267,9 @@ def buildKernel(item):
         funcs.copyItemFiles(findItem(item["kernel_config"]), kernel_config_path)
 
     modifyKernelConfig(item, kernel_sources, ARCH_STR, CROSS_COMPILE_STR, build_output_dir)
-    buildExecute(make_cmd([ARCH_STR, CROSS_COMPILE_STR, "modules_prepare"]), True, None, kernel_sources)
+
+    if not readBool(item, "no_modules_prepare"):
+        buildExecute(make_cmd([ARCH_STR, CROSS_COMPILE_STR, "modules_prepare"]), True, None, kernel_sources)
 
     if "result_config_name" in item:
         buildLog(f"exporting result kernel config...")
