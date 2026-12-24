@@ -813,13 +813,16 @@ def copyKernel(item, kernel_sources):
     patches_checksum = {"array": []}
 
     for command in item.get("pre_patches_commands", []):
-        patches_checksum["array"].append(get_file_checksum(command))
+        patches_checksum["array"].append(command)
 
-    for file in item.get("patches", []):
+    for file in getPathesFiles(item):
         patches_checksum["array"].append(get_file_checksum(findItem(file)))
 
     for command in item.get("post_patches_commands", []):
-        patches_checksum["array"].append(get_file_checksum(command))
+        patches_checksum["array"].append(command)
+
+    for command in item.get("patches_complete_commands", []):
+        patches_checksum["array"].append(command)
         
     patches_checksum = dictChecksum(patches_checksum)
 
@@ -1030,12 +1033,7 @@ def read_series_conf(series_path: str, prefix: str) -> list:
 
     return patches
 
-def applyPatches(sources, item):
-    if "items_before_patches" in item:
-        rawItemsProcess(item["items_before_patches"], sources)
-
-    doCommands(sources, item.get("pre_patches_commands", None))
-
+def getPathesFiles(item):
     patches = item.get("patches", [])
     patches_dirs = item.get("patches_dirs", [])
 
@@ -1061,6 +1059,16 @@ def applyPatches(sources, item):
             additional_patches += read_series_conf(findItem(read_series_conf_part[0]), read_series_conf_part[1])
         
         patches += additional_patches
+
+    return patches
+
+def applyPatches(sources, item):
+    if "items_before_patches" in item:
+        rawItemsProcess(item["items_before_patches"], sources)
+
+    doCommands(sources, item.get("pre_patches_commands", None))
+
+    patches = getPathesFiles(item)
 
     if patches:
         patches_ignore_errors = item.get("patches_ignore_errors", False)
@@ -1195,6 +1203,8 @@ def buildKernel(item):
         )
     elif "kernel_source_git" in item:
         downloaded_kernel_sources = downloadKernelFromGit(item)
+    elif "kernel_source_item" in item:
+        downloaded_kernel_sources = findItem(item["kernel_source_item"])
     else:
         buildError("it is impossible to build a kernel without specifying the source code download source")
 

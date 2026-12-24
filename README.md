@@ -1215,6 +1215,9 @@ these changes to the kernel config are applied automatically when building the k
             // you can specify a custom unpacker for the kernel source code. by default "tar -xJf %s -C %s --strip-components=1"
             "kernel_source_unpacker": "tar -xJf %s -C %s --strip-components=1",
 
+            // Allows you to specify builditem as the source of the kernel sources.
+            "kernel_source_item": "sources_item",
+
             // specify which file will be exported to builditem after the kernel build
             // syslbuild first searches for the file in "arch/<arch>/boot/<kernel_output_file>" and then in the root folder of the kernel project
             "kernel_output_file": "bzImage",
