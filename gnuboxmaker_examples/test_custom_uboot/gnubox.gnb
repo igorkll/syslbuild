@@ -102,7 +102,7 @@
   "plymouth_show_boot_status": true,
   "plymouth_show_update_status": true,
   "disable_hardware_vulnerabilities_fixs_boost_old_cpu": false,
-  "uboot_preset": "fastest",
+  "uboot_preset": "none",
   "export_x86_64": false,
   "export_x86": false,
   "export_arm64": true,
