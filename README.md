@@ -1,4 +1,4 @@
-# syslbuild + gnubox maker + mkbootable 1.14.1
+# syslbuild + gnubox maker + mkbootable 1.15.0
 an build system for creating Linux distributions. it is focused on embedded distributions  
 DOWNLOAD THE RELEASE, NOT THE REPOSITORY!  
 WARNING!!! if you read this text from GITHUB page please, download a release and read description there. on github this text is DEV syslbuild version (not released yet)  

@@ -1,4 +1,4 @@
-VERSION = [1, 14, 1]
+VERSION = [1, 15, 0]
 
 def formatVersion(version):
     return '.'.join(str(n) for n in version)
