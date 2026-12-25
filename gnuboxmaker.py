@@ -30,7 +30,7 @@ session_mode_variants = ["wayland", "x11", "tty", "tty_with_graphic_support", "i
 weston_shell_variants = ["kiosk", "desktop"]
 splash_mode_variants = ["center", "fill", "contain", "cover"]
 boot_sound_variants = ["none", "init", "logo"]
-uboot_presets_variants = ["none", "fastest"]
+uboot_presets_variants = ["none", "fastest", "no_uboot"]
 
 # надо еще добавить режим как в fedora silverblue
 # чтобы учитывалась и директория от старой версии, новой и текущей
@@ -667,7 +667,7 @@ def setup_download(builditems):
 
     addDownload("custom-debian-initramfs-init", "1.7.0")
     addDownload("linux-embedded-setup-scripts", "0.2")
-    addDownloadRelease("linux-bootloaders", "1.2", "linux-bootloaders.tar.gz")
+    addDownloadRelease("linux-bootloaders", "2.0", "linux-bootloaders.tar.gz")
     unpackRelease("linux-bootloaders.tar.gz")
 
     if current_project.integrate_liamounts:

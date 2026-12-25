@@ -2,6 +2,12 @@ from __main__ import *
 import __main__
 import consts
 
+uboot_table = {
+    "none": "linux-bootloaders/uboot/output/arm64/uboot_opi_zero3_default.bin",
+    "fastest": "linux-bootloaders/uboot/output/arm64/uboot_opi_zero3_fast.bin",
+    "no_uboot": "no_uboot"
+}
+
 def export_opi_zero3(builditems, cmdline, appendPartitions):
     dtboList_active = []
     for overlay in get_devicetree_overlays("opi_zero3"):
@@ -67,9 +73,11 @@ def export_opi_zero3(builditems, cmdline, appendPartitions):
         ["kernel_image/arm64/sunxi/dtbs", "/dtbs"]
     ]
 
+    """
     uboot_preset = get_uboot_preset_path("opi_zero3", __main__.current_project.uboot_preset)
     if uboot_preset:
         boot_part_items.append([uboot_preset, "/uboot.env"])
+    """
 
     builditems.append({
         "architectures": ["arm64"],
@@ -84,7 +92,8 @@ def export_opi_zero3(builditems, cmdline, appendPartitions):
         "uboot_script": get_gnuboxmaker_dirpath("uboot_bootscript.cmd"),
 
         # "bootloader": "blobs/u-boot-sunxi-with-spl.bin",
-        "bootloader": get_uboot_path("blobs/u-boot-sunxi-with-spl-armbian.bin"),
+        "bootloader": get_uboot_path(uboot_table[__main__.current_project.uboot_preset]),
+        "no_bootloader": __main__.current_project.uboot_preset == "no_uboot",
         "bootloader_offset": 16,
         "bootloaderDtb": devicetree,
 

@@ -1083,10 +1083,12 @@ these changes to the kernel config are applied automatically when building the k
             // a mode compatible with your board must be selected
             "singleboardType": "uboot-offset",
 
+
             // the easiest way to get the bootloader is to get it from the original boot image. it is usually not only installed, but also lies as a separate file in the boot partition
             // due to the fact that the file size is extremely small, it can be stored in the project repository
             "bootloader": "u-boot-sunxi-with-spl.bin",
             "bootloader_offset": 16,
+            "no_bootloader": false, //optional
             
             "dtbList": [ //device tree
                 "sun50i-h618-orangepi-zero3.dtb"
@@ -1113,6 +1115,7 @@ these changes to the kernel config are applied automatically when building the k
             "initramfs": "initramfs.img", //optional
             "rootfs": "rootfs.img", //optional
 
+            "boot_partition_fs_type": "fat32", //optional. default "fat32"
             "boot_partition_minsize": "64MB", //optional
             "boot_partition_name": "BOOT",
             "boot_partition_size": "(auto * 1.2) + (100 * 1024 * 1024)",

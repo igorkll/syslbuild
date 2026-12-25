@@ -1620,7 +1620,6 @@ def singleboardBuild(item):
         bootdirName = builditemName + "_bootdir"
         bootfsName = builditemName + "_bootfs"
 
-        bootloaderFileName = item.get("bootloader_filename_override", os.path.basename(item["bootloader"]))
         kernelFileName = item.get("kernel_filename_override", os.path.basename(item["kernel"]))
         if "initramfs" in item:
             initramfsFileName = item.get("initramfs_filename_override", os.path.basename(item["initramfs"]))
@@ -1635,10 +1634,13 @@ def singleboardBuild(item):
             ],
 
             "items": [
-                [item["bootloader"], bootloaderFileName, [0, 0, "0644"]],
                 [item["kernel"], kernelFileName, [0, 0, "0644"]]
             ]
         }
+
+        use_bootloader = "bootloader" in item and not readBool(item, "no_bootloader")
+        if use_bootloader:
+            buildDirectoryBuilditem["items"].append([item["bootloader"], item.get("bootloader_filename_override", os.path.basename(item["bootloader"])), [0, 0, "0644"]])
         
         if initramfsFileName is not None:
             buildDirectoryBuilditem["items"].append([item["initramfs"], initramfsFileName, [0, 0, "0644"]])
@@ -1711,27 +1713,29 @@ def singleboardBuild(item):
 
             "source": bootdirName,
 
-            "fs_type": "fat32",
+            "fs_type": item.get("boot_partition_fs_type", "fat32"),
             "size": item.get("boot_partition_size", "(auto * 1.2) + (100 * 1024 * 1024)"),
             "minsize": item.get("boot_partition_minsize", "64MB"),
             "label": item.get("boot_partition_name", "BOOT")
         })
 
         # bootable image
-        bootloader_offset = item.get("bootloader_offset", 16)
         buildFullDiskImageBuilditem = {
             "name": builditemName,
             "export": readBool(item, "export"),
 
             "size": "auto + (16 * 1024 * 1024)",
 
-            "partitionsStartSector": bootloader_offset * 512,
             "partitionTable": "dos",
             "partitions": [
                 [bootfsName, "linux"]
-            ],
+            ]
+        }
 
-            "bootloader": {
+        if use_bootloader:
+            bootloader_offset = item.get("bootloader_offset", 16)
+            buildFullDiskImageBuilditem["partitionsStartSector"] = bootloader_offset * 512
+            buildFullDiskImageBuilditem["bootloader"] = {
                 "type": "binary",
                 "binaries": [
                     {
@@ -1740,7 +1744,6 @@ def singleboardBuild(item):
                     }
                 ]
             }
-        }
         
         if "prepandPartitions" in item:
             buildFullDiskImageBuilditem["partitions"] += item["prepandPartitions"]

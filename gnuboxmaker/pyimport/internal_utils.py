@@ -88,8 +88,10 @@ def read_project_file(name):
     return []
 
 def get_uboot_path(platform_def):
-    custom_uboot_path = os.path.join(__main__.current_project_directory, "resources/platform_dependent/custom_uboot.bin")
+    if platform_def == "no_uboot":
+        return None
 
+    custom_uboot_path = os.path.join(__main__.current_project_directory, "resources/platform_dependent/custom_uboot.bin")
     if os.path.exists(custom_uboot_path):
         return "&" + custom_uboot_path
 
@@ -98,6 +100,7 @@ def get_uboot_path(platform_def):
 def get_gnuboxmaker_dirpath(path):
     return "&" + os.path.join(gnuboxmaker_dir, path)
 
+"""
 def get_uboot_preset_path(platform_name, preset_name):
     if preset_name == "none":
         return None
@@ -111,3 +114,4 @@ def get_uboot_preset_path(platform_name, preset_name):
         stop_error(f"uboot preset \"{preset_name}\" not available for platform \"{platform_name}\"")
 
     return "&" + preset_path
+"""
