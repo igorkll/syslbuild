@@ -1144,7 +1144,8 @@ these changes to the kernel config are applied automatically when building the k
 
             // you can redefine the name under which the kernel and initramfs will be located in the boot partition. by default, they have the same name as the original files.
             "kernel_filename_override": "kernel.img", //optional
-            "initramfs_filename_override": "initramfs.img" //optional
+            "initramfs_filename_override": "initramfs.img", //optional
+            "bootloader_filename_override": "bootloader.bin" //optional
         },
 
         // ---------------- some bootloaders can only load the kernel from the raw partition

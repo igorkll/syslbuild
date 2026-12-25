@@ -1620,7 +1620,7 @@ def singleboardBuild(item):
         bootdirName = builditemName + "_bootdir"
         bootfsName = builditemName + "_bootfs"
 
-        bootloaderFileName = os.path.basename(item["bootloader"])
+        bootloaderFileName = item.get("bootloader_filename_override", os.path.basename(item["bootloader"]))
         kernelFileName = item.get("kernel_filename_override", os.path.basename(item["kernel"]))
         if "initramfs" in item:
             initramfsFileName = item.get("initramfs_filename_override", os.path.basename(item["initramfs"]))
