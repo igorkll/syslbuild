@@ -16,6 +16,7 @@ import platform
 import time
 from pathlib import Path
 import uuid
+import copy
 
 # ---------------------------------------
 
@@ -436,7 +437,7 @@ def buildRawExecuteLiveOutput(cmd, checkValid=True, cwd=None, envmod=None):
         encoding="utf-8",
         errors="replace",
         cwd=cwd,
-        env=getExecEnv(cwd, envmod)
+        env=getExecEnv(envmod)
     )
 
     returncode = process.wait()
@@ -741,7 +742,7 @@ def buildItems(builditems):
                     envmod_resolve[k] = findItem(v)
                 
             setDefaultEnvMod(envmod, envmod_resolve)
-            buildActions.get(item["type"], buildUnknown)(item)
+            buildActions.get(item["type"], buildUnknown)(copy.deepcopy(item))
             setDefaultEnvMod(None, None)
 
             if item.get("disable_cache", False):

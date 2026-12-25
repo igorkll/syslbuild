@@ -33,7 +33,7 @@ minDebianPackages = [
 ]
 
 def buildDebian(item):
-    includeList = item.get("include", [])
+    includeList = list(item.get("include", []))
     if "kernel" in item:
         includeList.append(getDebianKernelName(item["kernel"]))
     
@@ -284,6 +284,7 @@ def formatFilesystem(path, item):
     buildExecute(cmd)
 
 def rawItemsProcess(items, itemsDirectory):
+    items = copy.deepcopy(items)
     for itemObj in items:
         outputPath = pathConcat(itemsDirectory, itemObj[1])
 
@@ -1034,7 +1035,7 @@ def read_series_conf(series_path: str, prefix: str) -> list:
     return patches
 
 def getPathesFiles(item):
-    patches = item.get("patches", [])
+    patches = list(item.get("patches", []))
     patches_dirs = item.get("patches_dirs", [])
 
     if patches_dirs:
