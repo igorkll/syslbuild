@@ -117,6 +117,7 @@ alternatively, you can fork gnubox maker and then offer a pull request
 * resources/platform_dependent/rpi_config_extension/rpi_32.txt - configuration extensions for RPI 32
 * resources/platform_dependent/rpi_config_extension/rpi_32_only_armhf.txt - configuration extensions for RPI 32 ARMHF
 * resources/platform_dependent/rpi_config_extension/rpi_32_only_armel.txt - configuration extensions for RPI 32 ARMEL
+* resources/platform_dependent/custom_uboot.bin - You can place a custom uboot binary file here, which will be used for all platforms that use uboot. Since uboot files differ on different platforms, this will result in the fact that a single project can be built only for one uboot platform.
 
 ## devicetree
 you can create a custom devicetree to connect the perepherals  

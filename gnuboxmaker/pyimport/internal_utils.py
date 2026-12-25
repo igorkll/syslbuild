@@ -87,6 +87,14 @@ def read_project_file(name):
     
     return []
 
+def get_uboot_path(platform_def):
+    custom_uboot_path = os.path.join(__main__.current_project_directory, "resources/platform_dependent/custom_uboot.bin")
+
+    if os.path.exists(custom_uboot_path):
+        return "&" + custom_uboot_path
+
+    return platform_def
+
 def get_gnuboxmaker_dirpath(path):
     return "&" + os.path.join(gnuboxmaker_dir, path)
 

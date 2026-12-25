@@ -84,7 +84,7 @@ def export_opi_zero3(builditems, cmdline, appendPartitions):
         "uboot_script": get_gnuboxmaker_dirpath("uboot_bootscript.cmd"),
 
         # "bootloader": "blobs/u-boot-sunxi-with-spl.bin",
-        "bootloader": "blobs/u-boot-sunxi-with-spl-armbian.bin",
+        "bootloader": get_uboot_path("blobs/u-boot-sunxi-with-spl-armbian.bin"),
         "bootloader_offset": 16,
         "bootloaderDtb": devicetree,
 
