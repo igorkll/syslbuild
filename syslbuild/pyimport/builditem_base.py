@@ -1986,7 +1986,7 @@ def getDependenciesUnpackInitramfs(item):
     return rawGetDependencies(item, ["initramfs"], [])
 
 def getDependenciesKernel(item):
-    return rawGetDependencies(item, ["patches", "kernel_config", "kernel_config_changes_files", "items", "items_once_before_patches", "items_once_after_patches"], [])
+    return rawGetDependencies(item, ["patches", "kernel_config", "kernel_config_changes_files", "items", "items_once_before_patches", "items_once_after_patches", "kernel_source_item"], [])
 
 def getDependenciesPatches(item):
     return rawGetDependencies(item, ["source", "patches"], [])

@@ -325,16 +325,36 @@ def findItem(itemName):
 
     buildError(f"failed to find item: {itemName}")
 
+default_envmod = None
+default_envmod_paths = None
+
+def setDefaultEnvMod(envmod, envmod_paths):
+    global default_envmod
+    global default_envmod_paths
+    default_envmod = envmod
+    default_envmod_paths = envmod_paths
+
+def getExecEnv(envmod):
+    env = os.environ.copy()
+
+    if default_envmod:
+        env.update(default_envmod)
+
+    if default_envmod_paths:
+        for k, v in default_envmod_paths.items():
+            env[k] = os.path.abspath(v)
+
+    if envmod:
+        env.update(envmod)
+
+    buildLog(f"Env: {env}")
+    return env
+
 def buildExecute(cmd, checkValid=True, input_data=None, cwd=None, envmod=None):
     if cwd is not None:
         buildLog(f"Execute command from directory ({cwd}): {cmd}")
     else:
         buildLog(f"Execute command: {cmd}")
-
-    env=None
-    if envmod:
-        env = os.environ.copy()
-        env.update(envmod)
     
     process = subprocess.Popen(
         cmd,
@@ -347,7 +367,7 @@ def buildExecute(cmd, checkValid=True, input_data=None, cwd=None, envmod=None):
         errors="replace",
         bufsize=1,
         cwd=cwd,
-        env=env
+        env=getExecEnv(envmod)
     )
 
     if process.stdin:
@@ -374,11 +394,6 @@ def buildRawExecute(cmd, checkValid=True, cwd=None, envmod=None):
         buildLog(f"Execute raw command from directory ({cwd}): {cmd}")
     else:
         buildLog(f"Execute raw command: {cmd}")
-
-    env=None
-    if envmod:
-        env = os.environ.copy()
-        env.update(envmod)
     
     process = subprocess.Popen(
         cmd,
@@ -390,7 +405,7 @@ def buildRawExecute(cmd, checkValid=True, cwd=None, envmod=None):
         errors="replace",
         bufsize=1,
         cwd=cwd,
-        env=env
+        env=getExecEnv(envmod)
     )
 
     output_lines = []
@@ -412,11 +427,6 @@ def buildRawExecuteLiveOutput(cmd, checkValid=True, cwd=None, envmod=None):
     else:
         buildLog(f"Execute raw command: {cmd}")
 
-    env = None
-    if envmod:
-        env = os.environ.copy()
-        env.update(envmod)
-
     process = subprocess.Popen(
         cmd,
         shell=True,
@@ -426,7 +436,7 @@ def buildRawExecuteLiveOutput(cmd, checkValid=True, cwd=None, envmod=None):
         encoding="utf-8",
         errors="replace",
         cwd=cwd,
-        env=env
+        env=getExecEnv(cwd, envmod)
     )
 
     returncode = process.wait()
@@ -720,7 +730,19 @@ def buildItems(builditems):
             buildItemLog(item)
             itemPath = getItemPath(item, "name", "export", False)
             deleteAny(itemPath)
+
+            envmod = {}
+            if "envmod" in item:
+                envmod.update(item["envmod"])
+
+            envmod_resolve = {}
+            if "envmod_resolve" in item:
+                for k, v in item["envmod_resolve"].items():
+                    envmod_resolve[k] = findItem(v)
+                
+            setDefaultEnvMod(envmod, envmod_resolve)
             buildActions.get(item["type"], buildUnknown)(item)
+            setDefaultEnvMod(None, None)
 
             if item.get("disable_cache", False):
                 if item.get("disable_cache_always_changed", False):
